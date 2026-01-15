@@ -323,11 +323,6 @@ def on_e2_next_click():
     theta = st.session_state.e2_theta
     sgd_index = st.session_state.get("e2_sgd_index", 0)
     
-    # Randomize if needed
-    if mode == "Stochastic (SGD)" and st.session_state.get("e2_random_sgd", False):
-        sgd_index = np.random.randint(0, 30)
-        st.session_state.e2_sgd_index = sgd_index
-        
     m = "Batch" if mode == "Batch" else ("Mini-Batch" if mode == "Mini-Batch" else "Stochastic")
     
     out = exp2_step(theta, m, lr, sgd_index)
@@ -421,7 +416,6 @@ with tab2:
         if mode == "Stochastic (SGD)":
             # For X2 we have 30 points, allow selecting them
             sgd_index = st.slider("SGD index (point)", 0, 29, 0, key="e2_sgd_index")
-            random_sgd = st.checkbox("Randomize SGD index on next step", value=True, key="e2_random_sgd")
         else:
             sgd_index = 0
 
